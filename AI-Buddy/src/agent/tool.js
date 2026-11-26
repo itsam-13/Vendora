@@ -4,7 +4,7 @@ const axios = require('axios');
 
 const searchProduct = tool(
     async ({ query, token }) => {
-        const response = await axios.get(`https://localhost:3001/api/products?q=${encodeURIComponent(query)}`, {
+        const response = await axios.get(`vendora-ALB-146677493.us-east-1.elb.amazonaws.com/api/products?q=${encodeURIComponent(query)}`, {
             headers: {
                 Authorization: `Bearer ${token}`,
             },
@@ -24,7 +24,7 @@ const searchProduct = tool(
 const addProductToCart = tool(
     async ({ productId, qty = 1, token }) => {
         const response = await axios.post(
-            'https://localhost:3002/api/cart/items',
+            'vendora-ALB-146677493.us-east-1.elb.amazonaws.com/api/cart/items',
             { productId, qty },
             {
                 headers: {

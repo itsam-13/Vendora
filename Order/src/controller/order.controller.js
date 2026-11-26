@@ -16,8 +16,8 @@ async function createOrder(req, res) {
         return res.status(401).json({ message: "Unauthorized" });
     }
     try {
-        const CART_SERVICE_URL = process.env.CART_SERVICE_URL || "http://localhost:3002";
-        const INVENTORY_SERVICE_URL = process.env.INVENTORY_SERVICE_URL || "http://localhost:3001";
+        const CART_SERVICE_URL = process.env.CART_SERVICE_URL || "vendora-ALB-146677493.us-east-1.elb.amazonaws.com";
+        const INVENTORY_SERVICE_URL = process.env.INVENTORY_SERVICE_URL || "vendora-ALB-146677493.us-east-1.elb.amazonaws.com";
 
         // fetch user cart from cart services
         const cartResponse = await axios.get(`${CART_SERVICE_URL}/api/cart`, {

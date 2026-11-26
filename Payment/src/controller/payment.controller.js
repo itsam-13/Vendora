@@ -18,7 +18,7 @@ async function createPayment(req, res) {
     try {
         const orderId = req.params.orderId;
 
-        const orderResponse = await axios.get(`http://localhost:3003/api/orders/${orderId}`, {
+        const orderResponse = await axios.get(`vendora-ALB-146677493.us-east-1.elb.amazonaws.com/api/orders/${orderId}`, {
             headers: {
                 Authorization: `Bearer ${token}`,
             },

@@ -1,7 +1,7 @@
 require('dotenv').config()
 const app = require('./Src/app')
 const connectDB = require('./Src/DataBase/db')
-const { connect } = require('../Auth/Src/broker/broker')
+const { connect } = require('./Src/broker/broker')
 
 
 connectDB()
